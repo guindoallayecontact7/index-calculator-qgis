@@ -54,7 +54,7 @@ class SpectralIndexAlgorithm(QgsProcessingAlgorithm):
   self.addParameter(QgsProcessingParameterRasterDestination('OUTPUT','Output index raster'))
  def processAlgorithm(self,parameters,context,feedback):
   layers={role:self.parameterAsRasterLayer(parameters,role,context) for role in self.spec[3]}
-  if any(l is None or not l.isValid() for l in layers.values()): raise QgsProcessingException('One or more input rasters are invalid.')
+  if any(layer is None or not layer.isValid() for layer in layers.values()): raise QgsProcessingException('One or more input rasters are invalid.')
   first=next(iter(layers.values()))
   for role,layer in layers.items():
    if layer.crs()!=first.crs() or layer.width()!=first.width() or layer.height()!=first.height() or layer.extent()!=first.extent():

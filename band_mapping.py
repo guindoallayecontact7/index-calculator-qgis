@@ -65,7 +65,7 @@ if QgsProcessingAlgorithm is not object:
         if not layers: raise QgsProcessingException('Select at least one raster layer.')
         si=self.parameterAsEnum(parameters,self.SENSOR,context); sensor=SENSORS[si]
         if sensor=='Auto-detect':
-            names=' '.join(l.name().lower() for l in layers)
+            names=' '.join(layer.name().lower() for layer in layers)
             sensor='Sentinel-2 MSI' if 'sentinel' in names or 's2' in names else ('Landsat 8/9 OLI' if 'landsat' in names or 'oli' in names else 'Sensor not confidently detected')
         rows=[]
         for layer in layers:
