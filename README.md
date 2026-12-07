@@ -1,4 +1,4 @@
-# Index Calculator Pro 5.5.8
+# Index Calculator Pro 5.5.9
 
 ![Index Calculator Pro](logo.png)
 
@@ -82,7 +82,16 @@ QGIS > Extensions > Gérer et installer les extensions > Installer depuis un ZIP
 QGIS 3.16+ (testé sur 3.44 LTR), GDAL et numpy fournis par QGIS. Une connexion
 Internet est nécessaire uniquement pour le téléchargement en ligne des scènes.
 
-## Statut de validation (5.5.8)
+## Statut de validation (5.5.9)
+
+Vérifié sur la version 5.5.9, dans QGIS 3.44.15 :
+
+- Dossier Landsat 8 chargé alors que Sentinel-2 était coché : capteur basculé
+  sur Landsat et résolution cible passée à 30 m ; une résolution personnalisée
+  est conservée ; retour à Sentinel-2 : 10 m.
+- Calcul de 6 indices (NDVI, EVI, SAVI, NDWI, NDMI, BSI) sur une vraie scène
+  Landsat 8 Collection 2 niveau 2 (Baguineda, 25/01/2025), conversion en
+  réflectance et masque nuages QA_PIXEL : OK.
 
 Vérifié sur la version 5.5.8, dans QGIS 3.44.15 :
 

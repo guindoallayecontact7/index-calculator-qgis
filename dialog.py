@@ -746,6 +746,13 @@ class MainDialog(QDialog):
         for b in (self.r_s2, self.r_ls):
             b.blockSignals(False)
         self.ls_note.setVisible(satellite != "sentinel2")
+        # Same default grid as a manual sensor change: 10 m for Sentinel-2,
+        # 30 m for Landsat, unless the user chose a custom resolution.
+        if not self.r_cust.isChecked():
+            target = self.r_10m if satellite == "sentinel2" else self.r_30m
+            target.blockSignals(True)
+            target.setChecked(True)
+            target.blockSignals(False)
 
     def _got_image(self, data, mode="folder"):
         self.image_input = data
