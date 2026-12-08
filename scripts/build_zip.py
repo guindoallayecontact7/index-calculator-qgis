@@ -18,10 +18,23 @@ EXCLUDED_FILES = {".gitignore", "logo.png", "INDEX_LIBRARY.md"}
 EXCLUDED_DIRS = ("scripts/",)
 
 
+REQUIRED = ("name", "qgisMinimumVersion", "description", "about", "version", "author", "email", "repository")
+
+
 def version():
-    parser = configparser.ConfigParser(interpolation=None)
+    """Reads metadata.txt the way plugins.qgis.org does (interpolation on),
+    so a stray '%' or a missing field stops the build instead of the upload."""
+    parser = configparser.ConfigParser()
+    parser.optionxform = str
     parser.read(os.path.join(ROOT, "metadata.txt"), encoding="utf-8")
-    return parser.get("general", "version")
+    try:
+        values = {key: parser.get("general", key) for key in parser.options("general")}
+    except configparser.Error as exc:
+        sys.exit("metadata.txt cannot be read by plugins.qgis.org: %s" % exc)
+    missing = [key for key in REQUIRED if not values.get(key, "").strip()]
+    if missing:
+        sys.exit("metadata.txt is missing: " + ", ".join(missing))
+    return values["version"]
 
 
 def tracked_files():

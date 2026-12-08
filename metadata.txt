@@ -3,7 +3,7 @@ name=Index Calculator Pro
 qgisMinimumVersion=3.16
 qgisMaximumVersion=4.99
 description=Index Calculator Pro helps you turn a satellite scene into usable crop information inside QGIS. Search and download a Sentinel-2 or Landsat 4-9 scene for your area, check the bands, then compute 80 vegetation, water, soil and built-up indices. The same package brings 56 Processing Toolbox algorithms for field statistics, crop monitoring, stress ranking, cloud masking and parcel analysis. Developed by Allaye GUINDO.
-version=5.6.1
+version=5.6.2
 author=Allaye GUINDO
 email=guindo.allaye.contact@gmail.com
 
@@ -70,7 +70,8 @@ server=False
 hasProcessingProvider=yes
 
 changelog=
-    5.6.1 - Lighter package (about 70 % smaller): the README logo and the index library are no longer shipped in the plugin;
+    5.6.2 - Metadata fix so plugins.qgis.org can read the changelog. No change to the plugin itself.
+    5.6.1 - Lighter package (596 KB down to 146 KB): the README logo and the index library are no longer shipped in the plugin;
             the Formula viewer button opens the library on GitHub. Icon reduced to 128 px. No change to calculations.
     5.6.0 - Index library: every index now documents its uses, limits and original publication, in the Formula viewer
             and in INDEX_LIBRARY.md (also on GitHub). Each calculation in the code points to its entry.
