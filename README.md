@@ -1,4 +1,4 @@
-# Index Calculator Pro 5.5.9
+# Index Calculator Pro 5.6.0
 
 ![Index Calculator Pro](logo.png)
 
@@ -68,10 +68,14 @@ et Log (journal des opérations).
 
 ## Indices
 
-80 indices répartis en huit catégories : végétation (27), chlorophylle et red edge
-(6), eau et humidité (12), sol (11), stress (8), culture (8), incendie (4) et
-bâti (4). La liste complète figure dans `metadata.txt` et dans le lecteur de
-formules de l'extension.
+80 indices répartis en huit catégories : végétation (28), chlorophylle et red edge
+(6), eau et humidité (12), sol (10), stress (8), culture (8), incendie (4) et
+bâti (4).
+
+Chaque indice a sa fiche dans [INDEX_LIBRARY.md](INDEX_LIBRARY.md) (en anglais) : formule pour
+Sentinel-2 et Landsat, plage de valeurs, usages, limites et publication d'origine.
+Le lecteur de formules de l'extension affiche les mêmes fiches. Le document est produit
+à partir de `indices_config.py` par `scripts/build_index_library.py`.
 
 ## Installation
 
@@ -82,9 +86,9 @@ QGIS > Extensions > Gérer et installer les extensions > Installer depuis un ZIP
 QGIS 3.16+ (testé sur 3.44 LTR), GDAL et numpy fournis par QGIS. Une connexion
 Internet est nécessaire uniquement pour le téléchargement en ligne des scènes.
 
-## Statut de validation (5.5.9)
+## Statut de validation (5.6.0)
 
-Vérifié sur la version 5.5.9, dans QGIS 3.44.15 :
+Vérifié sur la version 5.6.0, dans QGIS 3.44.15 :
 
 - Dossier Landsat 8 chargé alors que Sentinel-2 était coché : capteur basculé
   sur Landsat et résolution cible passée à 30 m ; une résolution personnalisée

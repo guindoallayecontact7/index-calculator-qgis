@@ -1,15 +1,20 @@
 """
-Formula Viewer - shows beginner-friendly info about each index.
+Formula Viewer - formula, value range, uses, limits and source of each index.
+The same content is in INDEX_LIBRARY.md.
 """
+import os
+from html import escape
 
 from qgis.PyQt.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QScrollArea, QWidget, QFrame, QLineEdit
 )
-from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtGui import QFont, QColor
+from qgis.PyQt.QtCore import Qt, QUrl
+from qgis.PyQt.QtGui import QFont, QDesktopServices
 
 from .indices_config import INDICES, CATEGORIES
+
+LIBRARY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "INDEX_LIBRARY.md")
 
 
 class FormulaViewerDialog(QDialog):
@@ -17,7 +22,7 @@ class FormulaViewerDialog(QDialog):
         super().__init__(parent)
         self.satellite = satellite
         self.setWindowTitle("Index Calculator Pro - Spectral Formula Library")
-        self.setMinimumWidth(480)
+        self.setMinimumWidth(560)
         self.setMinimumHeight(550)
         self._build_ui()
 
@@ -28,7 +33,7 @@ class FormulaViewerDialog(QDialog):
 
         # Search bar
         self.search_box = QLineEdit()
-        self.search_box.setPlaceholderText("Search an index (e.g. NDVI, NDWI)...")
+        self.search_box.setPlaceholderText("Search an index or a use (e.g. NDVI, water, nitrogen)...")
         self.search_box.textChanged.connect(self._filter_indices)
         layout.addWidget(self.search_box)
 
@@ -42,10 +47,17 @@ class FormulaViewerDialog(QDialog):
         scroll.setWidget(self.scroll_content)
         layout.addWidget(scroll)
 
-        # Close button
+        buttons = QHBoxLayout()
+        lib_btn = QPushButton("Open full index library")
+        lib_btn.setToolTip("INDEX_LIBRARY.md: every index with its formula, uses, limits and source")
+        lib_btn.clicked.connect(self._open_library)
+        lib_btn.setEnabled(os.path.exists(LIBRARY_FILE))
         close_btn = QPushButton("Close")
         close_btn.clicked.connect(self.close)
-        layout.addWidget(close_btn)
+        buttons.addWidget(lib_btn)
+        buttons.addStretch()
+        buttons.addWidget(close_btn)
+        layout.addLayout(buttons)
 
         self._populate_all()
 
@@ -60,8 +72,9 @@ class FormulaViewerDialog(QDialog):
 
         current_cat = None
         for idx_key, cfg in INDICES.items():
-            if filter_text and filter_lower not in idx_key.lower() and \
-               filter_lower not in cfg.get("full_name", "").lower():
+            haystack = " ".join((idx_key, cfg.get("full_name", ""), cfg.get("description", ""),
+                                 cfg.get("use", ""))).lower()
+            if filter_text and filter_lower not in haystack:
                 continue
 
             cat = cfg.get("category", "other")
@@ -131,7 +144,27 @@ class FormulaViewerDialog(QDialog):
         range_lbl.setFont(small_font)
         layout.addWidget(range_lbl)
 
+        # When to use it, limits and source
+        for title, key in (("Used for", "use"), ("Limits", "limits")):
+            if cfg.get(key):
+                lbl = QLabel(f"<b>{title}:</b> {escape(cfg[key])}")
+                lbl.setWordWrap(True)
+                layout.addWidget(lbl)
+        if cfg.get("reference"):
+            ref = escape(cfg["reference"])
+            url = cfg.get("reference_url")
+            if url and url.startswith(("https://", "http://")):
+                ref += f' <a href="{escape(url, quote=True)}">Link</a>'
+            src_lbl = QLabel(f"<b>Source:</b> {ref}")
+            src_lbl.setWordWrap(True)
+            src_lbl.setOpenExternalLinks(True)
+            src_lbl.setFont(small_font)
+            layout.addWidget(src_lbl)
+
         return frame
+
+    def _open_library(self):
+        QDesktopServices.openUrl(QUrl.fromLocalFile(LIBRARY_FILE))
 
     def _filter_indices(self, text):
         self._populate_all(filter_text=text)

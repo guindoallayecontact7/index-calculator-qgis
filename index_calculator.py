@@ -80,6 +80,11 @@ def compute_index(index_key, bands, satellite):
     """
     Computes a single index given a dict of band arrays.
     Returns float32 numpy array.
+
+    Each branch below implements one entry of indices_config.INDICES. The
+    entry holds the full name, the formula for Sentinel-2 and Landsat, the
+    value range, what the index is used for, its limits and the original
+    publication. INDEX_LIBRARY.md presents the same content as one document.
     """
 
     # --------------------------------------------------
@@ -115,6 +120,7 @@ def compute_index(index_key, bands, satellite):
     # --------------------------------------------------
 
     if index_key == "NDVI":
+        # NDVI: Normalized Difference Vegetation Index. Source: Rouse (1974). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") - B("red"),
@@ -122,6 +128,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "EVI":
+        # EVI: Enhanced Vegetation Index. Source: Huete (1997). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -133,6 +140,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "SAVI":
+        # SAVI: Soil Adjusted Vegetation Index. Source: Huete (1988). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -143,6 +151,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "GNDVI":
+        # GNDVI: Green Normalized Difference Vegetation Index. Source: Gitelson (1996). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") - B("green"),
@@ -150,6 +159,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "NDRE":
+        # NDRE: Normalized Difference Red Edge. Source: Gitelson (1994). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") - B("rededge1"),
@@ -157,6 +167,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "MSAVI":
+        # MSAVI: Modified Soil Adjusted Vegetation Index. Source: Qi (1994). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -172,6 +183,7 @@ def compute_index(index_key, bands, satellite):
         ) / 2
 
     elif index_key == "OSAVI":
+        # OSAVI: Optimized Soil Adjusted Vegetation Index. Source: Rondeaux (1996). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") - B("red"),
@@ -179,6 +191,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "RDVI":
+        # RDVI: Renormalized Difference Vegetation Index. Source: Roujean (1995). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -189,6 +202,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "VARI":
+        # VARI: Visible Atmospherically Resistant Index. Source: Gitelson (2002). See INDEX_LIBRARY.md.
 
         g = B("green")
         r = B("red")
@@ -200,6 +214,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "TGI":
+        # TGI: Triangular Greenness Index. Source: Hunt (2013). See INDEX_LIBRARY.md.
 
         result = (
             B("green")
@@ -208,6 +223,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "GLI":
+        # GLI: Green Leaf Index. Source: Louhaichi (2001). See INDEX_LIBRARY.md.
 
         g = B("green")
         r = B("red")
@@ -219,6 +235,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "MTVI2":
+        # MTVI2: Modified Triangular Vegetation Index 2. Source: Haboudane (2004). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         g = B("green")
@@ -242,6 +259,7 @@ def compute_index(index_key, bands, satellite):
     # --------------------------------------------------
 
     elif index_key == "NDWI":
+        # NDWI: Normalized Difference Water Index. Source: McFeeters (1996). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("green") - B("nir"),
@@ -249,6 +267,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "NDMI":
+        # NDMI: Normalized Difference Moisture Index. Source: Wilson (2002). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") - B("swir1"),
@@ -256,6 +275,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "LSWI":
+        # LSWI: Land Surface Water Index. Source: Xiao (2004). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") - B("swir1"),
@@ -263,6 +283,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "MSI":
+        # MSI: Moisture Stress Index. Source: Hunt (1989). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("swir1"),
@@ -270,6 +291,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "MNDWI":
+        # MNDWI: Modified Normalized Difference Water Index. Source: Xu (2006). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("green") - B("swir1"),
@@ -277,6 +299,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "WRI":
+        # WRI: Water Ratio Index. Source: Shen (2010). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("green") + B("red"),
@@ -284,24 +307,24 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "AWEI":
+        # AWEI: Automated Water Extraction Index. Source: Feyisa (2014). See INDEX_LIBRARY.md.
 
         result = (
             4 * (B("green") - B("swir1"))
             - (0.25 * B("nir") + 2.75 * B("swir2"))
         )
 
-    elif index_key == "SWI":
+    elif index_key == "S2WI":
+        # S2WI: Sentinel-2 Water Index. Source: Jiang (2021). See INDEX_LIBRARY.md.
 
-        result = safe_divide(
-            B("nir") - B("swir2"),
-            B("nir") + B("swir2")
-        )
+        result = safe_divide(B("rededge1") - B("swir2"), B("rededge1") + B("swir2"))
 
     # --------------------------------------------------
     # SOIL
     # --------------------------------------------------
 
     elif index_key == "BSI":
+        # BSI: Bare Soil Index. Source: Rikimaru (2002). See INDEX_LIBRARY.md.
 
         swir1 = B("swir1")
         red = B("red")
@@ -314,6 +337,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "RI":
+        # RI: Redness Index. Source: Mathieu (1998). See INDEX_LIBRARY.md.
 
         r = B("red")
         bl = B("blue")
@@ -325,6 +349,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "NDTI":
+        # NDTI: Normalized Difference Tillage Index. Source: Van Deventer (1997). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("swir1") - B("swir2"),
@@ -332,13 +357,12 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "CI":
+        # CI: Clay Minerals Ratio. Source: Drury (1987). See INDEX_LIBRARY.md.
 
-        result = safe_divide(
-            B("swir2"),
-            B("swir1")
-        )
+        result = safe_divide(B("swir1"), B("swir2"))
 
     elif index_key == "GSAVI":
+        # GSAVI: Green Soil Adjusted Vegetation Index. Source: Sripada (2005). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         g = B("green")
@@ -349,6 +373,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "TSAVI":
+        # TSAVI: Transformed Soil Adjusted Vegetation Index. Source: Baret (1989). See INDEX_LIBRARY.md.
 
         s = 1.0
         a = 0.08
@@ -367,56 +392,47 @@ def compute_index(index_key, bands, satellite):
 
         result = safe_divide(num, denom)
 
-    elif index_key == "EEVI":
+    elif index_key == "NIRv":
+        # NIRv: Near-Infrared Reflectance of Vegetation. Source: Badgley (2017). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
+        result = safe_divide(nir - red, nir + red) * nir
 
-        result = 2.5 * safe_divide(
-            nir - red,
-            nir + 2.4 * red + 1
-        )
+    elif index_key == "DBSI":
+        # DBSI: Dry Bareness Index. Source: Rasul (2018). See INDEX_LIBRARY.md.
 
-    elif index_key == "SOCI":
-
-        g = B("green")
-        r = B("red")
-        bl = B("blue")
-
-        result = safe_divide(
-            g,
-            r * bl + 1e-6
-        )
+        nir = B("nir")
+        red = B("red")
+        result = safe_divide(B("swir1") - B("green"), B("swir1") + B("green")) - safe_divide(nir - red, nir + red)
 
     # --------------------------------------------------
     # STRESS
     # --------------------------------------------------
 
-    elif index_key == "NDSI":
+    elif index_key == "TCARIOSAVI":
+        # TCARIOSAVI: TCARI / OSAVI Ratio. Source: Haboudane (2002). See INDEX_LIBRARY.md.
 
-        result = safe_divide(
-            B("green") - B("swir1"),
-            B("green") + B("swir1")
-        )
+        re1 = B("rededge1")
+        red = B("red")
+        g = B("green")
+        nir = B("nir")
+        tcari = 3 * ((re1 - red) - 0.2 * (re1 - g) * safe_divide(re1, red))
+        osavi = 1.16 * safe_divide(nir - red, nir + red + 0.16)
+        result = safe_divide(tcari, osavi)
 
-    elif index_key == "PRI":
+    elif index_key == "NDYI":
+        # NDYI: Normalized Difference Yellowness Index. Source: Sulik (2016). See INDEX_LIBRARY.md.
 
-        result = safe_divide(
-            B("green") - B("blue"),
-            B("green") + B("blue")
-        )
+        result = safe_divide(B("green") - B("blue"), B("green") + B("blue"))
 
     elif index_key == "CRI":
+        # CRI: Carotenoid Reflectance Index. Source: Gitelson (2002). See INDEX_LIBRARY.md.
 
-        g = B("green")
-        re1 = B("rededge1")
-
-        result = (
-            safe_divide(1, g + 1e-6)
-            - safe_divide(1, re1 + 1e-6)
-        )
+        result = safe_divide(1, B("blue")) - safe_divide(1, B("rededge1"))
 
     elif index_key == "ARI":
+        # ARI: Anthocyanin Reflectance Index. Source: Gitelson (2001). See INDEX_LIBRARY.md.
 
         result = (
             safe_divide(1, B("green") + 1e-6)
@@ -424,6 +440,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "SIPI":
+        # SIPI: Structure Insensitive Pigment Index. Source: Penuelas (1995). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         blue = B("blue")
@@ -434,16 +451,14 @@ def compute_index(index_key, bands, satellite):
             nir - red
         )
 
-        result = np.clip(result, -2, 2)
 
     elif index_key == "PSRI":
+        # PSRI: Plant Senescence Reflectance Index. Source: Merzlyak (1999). See INDEX_LIBRARY.md.
 
-        result = safe_divide(
-            B("red") - B("blue"),
-            B("rededge1") + 1e-6
-        )
+        result = safe_divide(B("red") - B("blue"), B("rededge2"))
 
     elif index_key == "DSWI":
+        # DSWI: Disease Water Stress Index. Source: Apan (2004). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") + B("green"),
@@ -451,6 +466,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "RVSI":
+        # RVSI: Red Edge Vegetation Stress Index. Source: Merton (1999). See INDEX_LIBRARY.md.
 
         re1 = B("rededge1")
         re2 = B("rededge2")
@@ -463,6 +479,7 @@ def compute_index(index_key, bands, satellite):
     # --------------------------------------------------
 
     elif index_key == "LAI":
+        # LAI: Leaf Area Index. Source: Boegh (2002). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -478,6 +495,7 @@ def compute_index(index_key, bands, satellite):
         result = np.clip(result, 0, 8)
 
     elif index_key == "CCCI":
+        # CCCI: Canopy Chlorophyll Content Index. Source: Fitzgerald (2010). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         re1 = B("rededge1")
@@ -505,6 +523,7 @@ def compute_index(index_key, bands, satellite):
         result = np.clip(result, -1, 5)
 
     elif index_key == "GCVI":
+        # GCVI: Green Chlorophyll Vegetation Index. Source: Gitelson (2003). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir"),
@@ -512,6 +531,7 @@ def compute_index(index_key, bands, satellite):
         ) - 1
 
     elif index_key == "WDRVI":
+        # WDRVI: Wide Dynamic Range Vegetation Index. Source: Gitelson (2004). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -522,6 +542,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "MCARI":
+        # MCARI: Modified Chlorophyll Absorption in Reflectance Index. Source: Daughtry (2000). See INDEX_LIBRARY.md.
 
         re1 = B("rededge1")
         red = B("red")
@@ -533,6 +554,7 @@ def compute_index(index_key, bands, satellite):
         ) * safe_divide(re1, red + 1e-6)
 
     elif index_key == "TCARI":
+        # TCARI: Transformed Chlorophyll Absorption in Reflectance Index. Source: Haboudane (2002). See INDEX_LIBRARY.md.
 
         re1 = B("rededge1")
         red = B("red")
@@ -545,6 +567,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "IRECI":
+        # IRECI: Inverted Red Edge Chlorophyll Index. Source: Frampton (2013). See INDEX_LIBRARY.md.
 
         re3 = B("rededge3")
         red = B("red")
@@ -557,17 +580,13 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "S2REP":
+        # S2REP: Sentinel-2 Red Edge Position. Source: Frampton (2013). See INDEX_LIBRARY.md.
 
-        nir = B("nir")
-        red = B("red")
         re1 = B("rededge1")
         re2 = B("rededge2")
-
-        result = 705 + 35 * safe_divide(
-            ((nir + red) / 2) - re1,
-            re2 - re1 + 1e-6
-        )
-
+        re3 = B("rededge3")
+        red = B("red")
+        result = 705 + 35 * safe_divide(((re3 + red) / 2) - re1, re2 - re1)
         result = np.clip(result, 680, 760)
 
     # --------------------------------------------------
@@ -575,6 +594,7 @@ def compute_index(index_key, bands, satellite):
     # --------------------------------------------------
 
     elif index_key == "NBR":
+        # NBR: Normalized Burn Ratio. Source: Key (2002). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("nir") - B("swir2"),
@@ -582,6 +602,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "NBR2":
+        # NBR2: Normalized Burn Ratio 2. Source: U.S. Geological Survey. Landsat Normalized Burn Ratio 2 (NBR. See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("swir1") - B("swir2"),
@@ -589,6 +610,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "BAI":
+        # BAI: Burn Area Index. Source: Chuvieco (2002). See INDEX_LIBRARY.md.
 
         red = B("red")
         nir = B("nir")
@@ -600,6 +622,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "MIRBI":
+        # MIRBI: Mid Infrared Burn Index. Source: Trigg (2001). See INDEX_LIBRARY.md.
 
         result = (
             10 * B("swir2")
@@ -612,6 +635,7 @@ def compute_index(index_key, bands, satellite):
     # --------------------------------------------------
 
     elif index_key == "NDBI":
+        # NDBI: Normalized Difference Built-up Index. Source: Zha (2003). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("swir1") - B("nir"),
@@ -619,6 +643,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "UI":
+        # UI: Urban Index. Source: Kawamura (1996). See INDEX_LIBRARY.md.
 
         result = safe_divide(
             B("swir2") - B("nir"),
@@ -626,37 +651,20 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "IBI":
+        # IBI: Index Based Built-up Index. Source: Xu (2008). See INDEX_LIBRARY.md.
 
         nir = B("nir")
+        red = B("red")
         g = B("green")
         swir1 = B("swir1")
-        red = B("red")
-
-        ndbi = safe_divide(
-            swir1 - nir,
-            swir1 + nir
-        )
-
-        ndvi = safe_divide(
-            nir - red,
-            nir + red
-        )
-
-        ndwi = safe_divide(
-            g - nir,
-            g + nir
-        )
-
-        mean = (ndvi + ndwi) / 2
-
-        result = safe_divide(
-            ndbi - mean,
-            ndbi + mean + 1e-6
-        )
-
-        result = np.clip(result, -1, 1)
+        ndbi = safe_divide(swir1 - nir, swir1 + nir)
+        savi = 1.5 * safe_divide(nir - red, nir + red + 0.5)
+        mndwi = safe_divide(g - swir1, g + swir1)
+        mean = (savi + mndwi) / 2
+        result = safe_divide(ndbi - mean, ndbi + mean)
 
     elif index_key == "EBBI":
+        # EBBI: Enhanced Built-up and Bareness Index. Source: As-syakur (2012). See INDEX_LIBRARY.md.
 
         swir1 = B("swir1")
         nir = B("nir")
@@ -676,14 +684,17 @@ def compute_index(index_key, bands, satellite):
     # --------------------------------------------------
 
     elif index_key == "RVI":
+        # RVI: Ratio Vegetation Index. Source: Jordan (1969). See INDEX_LIBRARY.md.
 
         result = safe_divide(B("nir"), B("red"))
 
     elif index_key == "DVI":
+        # DVI: Difference Vegetation Index. Source: Roujean (1995). See INDEX_LIBRARY.md.
 
         result = B("nir") - B("red")
 
     elif index_key == "IPVI":
+        # IPVI: Infrared Percentage Vegetation Index. Source: Crippen (1990). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -691,6 +702,7 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(nir, nir + red)
 
     elif index_key == "NGRDI":
+        # NGRDI: Normalized Green-Red Difference Index. Source: Tucker (1979). See INDEX_LIBRARY.md.
 
         green = B("green")
         red = B("red")
@@ -698,10 +710,12 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(green - red, green + red)
 
     elif index_key == "GRVI":
+        # GRVI: Green Ratio Vegetation Index. Source: Sripada (2005). See INDEX_LIBRARY.md.
 
-        result = safe_divide(B("green"), B("red"))
+        result = safe_divide(B("nir"), B("green"))
 
     elif index_key == "TVI":
+        # TVI: Triangular Vegetation Index. Source: Broge (2001). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         green = B("green")
@@ -710,6 +724,7 @@ def compute_index(index_key, bands, satellite):
         result = 0.5 * (120 * (nir - green) - 200 * (red - green))
 
     elif index_key == "MSAVI2":
+        # MSAVI2: Modified Soil Adjusted Vegetation Index 2. Source: Qi (1994). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -721,6 +736,7 @@ def compute_index(index_key, bands, satellite):
         ) / 2
 
     elif index_key == "ATSAVI":
+        # ATSAVI: Adjusted Transformed Soil Adjusted Vegetation Index. Source: Baret (1991). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -735,6 +751,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "TNDVI":
+        # TNDVI: Transformed Normalized Difference Vegetation Index. Source: Rouse (1974). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -744,6 +761,7 @@ def compute_index(index_key, bands, satellite):
         result = np.sqrt(np.maximum(ndvi + 0.5, 0))
 
     elif index_key == "GEMI":
+        # GEMI: Global Environment Monitoring Index. Source: Pinty (1992). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -759,6 +777,7 @@ def compute_index(index_key, bands, satellite):
         )
 
     elif index_key == "PVI":
+        # PVI: Perpendicular Vegetation Index. Source: Richardson (1977). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -766,12 +785,13 @@ def compute_index(index_key, bands, satellite):
         result = (nir - 0.5 * red - 0.08) / np.sqrt(1.25)
 
     elif index_key == "MSR":
+        # MSR: Modified Simple Ratio. Source: Chen (1996). See INDEX_LIBRARY.md.
 
         ratio = safe_divide(B("nir"), B("red"))
-
-        result = safe_divide(ratio - 1, np.sqrt(ratio) + 1)
+        result = safe_divide(ratio - 1, np.sqrt(np.maximum(ratio + 1, 0)))
 
     elif index_key == "EVI2":
+        # EVI2: Two-Band Enhanced Vegetation Index. Source: Jiang (2008). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -779,6 +799,7 @@ def compute_index(index_key, bands, satellite):
         result = 2.5 * safe_divide(nir - red, nir + 2.4 * red + 1)
 
     elif index_key == "ARVI":
+        # ARVI: Atmospherically Resistant Vegetation Index. Source: Kaufman (1992). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -789,6 +810,7 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(nir - rb, nir + rb)
 
     elif index_key == "MCARI2":
+        # MCARI2: Modified Chlorophyll Absorption in Reflectance Index 2. Source: Haboudane (2004). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -801,18 +823,17 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(numerator, np.sqrt(np.maximum(inner, 0)))
 
     elif index_key == "ClRE":
+        # ClRE: Chlorophyll Index Red Edge. Source: Gitelson (2003). See INDEX_LIBRARY.md.
 
         result = safe_divide(B("nir"), B("rededge1")) - 1
 
     elif index_key == "MTCI":
+        # MTCI: MERIS Terrestrial Chlorophyll Index. Source: Dash (2004). See INDEX_LIBRARY.md.
 
-        nir = B("nir")
-        re1 = B("rededge1")
-        red = B("red")
-
-        result = safe_divide(nir - re1, re1 - red)
+        result = safe_divide(B("rededge2") - B("rededge1"), B("rededge1") - B("red"))
 
     elif index_key == "RENDVI":
+        # RENDVI: Red Edge Normalized Difference Vegetation Index. Source: Gitelson (1994). See INDEX_LIBRARY.md.
 
         re1 = B("rededge1")
         re2 = B("rededge2")
@@ -820,6 +841,7 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(re2 - re1, re2 + re1)
 
     elif index_key == "NDRE2":
+        # NDRE2: Normalized Difference Red Edge 2. Source: Gitelson (1994). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         re2 = B("rededge2")
@@ -827,6 +849,7 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(nir - re2, nir + re2)
 
     elif index_key == "CVI":
+        # CVI: Chlorophyll Vegetation Index. Source: Vincini (2010). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         red = B("red")
@@ -835,14 +858,12 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(nir * red, green * green)
 
     elif index_key == "LCI":
+        # LCI: Leaf Chlorophyll Index. Source: Datt (1999). See INDEX_LIBRARY.md.
 
-        nir = B("nir")
-        re3 = B("rededge3")
-        red = B("red")
-
-        result = safe_divide(nir - re3, nir + red)
+        result = safe_divide(B("nir") - B("rededge1"), B("nir") + B("red"))
 
     elif index_key == "NMDI":
+        # NMDI: Normalized Multi-band Drought Index. Source: Wang (2007). See INDEX_LIBRARY.md.
 
         nir = B("nir")
         d = B("swir1") - B("swir2")
@@ -850,6 +871,7 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(nir - d, nir + d)
 
     elif index_key == "GVMI":
+        # GVMI: Global Vegetation Moisture Index. Source: Ceccato (2002). See INDEX_LIBRARY.md.
 
         nir = B("nir") + 0.1
         swir = B("swir1") + 0.02
@@ -857,6 +879,7 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(nir - swir, nir + swir)
 
     elif index_key == "NWI":
+        # NWI: New Water Index. Source: New Water Index (NWI). Remote Sensing Technology and Applica. See INDEX_LIBRARY.md.
 
         blue = B("blue")
         others = B("nir") + B("swir1") + B("swir2")
@@ -864,23 +887,24 @@ def compute_index(index_key, bands, satellite):
         result = safe_divide(blue - others, blue + others)
 
     elif index_key == "MBWI":
+        # MBWI: Multi-Band Water Index. Source: Wang (2018). See INDEX_LIBRARY.md.
 
-        result = (
-            2 * B("green") - B("red")
-            - 0.5 * B("nir") - 0.5 * B("swir1")
-        )
+        result = 2 * B("green") - B("red") - B("nir") - B("swir1") - B("swir2")
 
     elif index_key == "SI":
+        # SI: Salinity Index. Source: Douaoui (2006). See INDEX_LIBRARY.md.
 
         result = np.sqrt(np.maximum(B("green") * B("red"), 0))
 
     elif index_key == "BI":
+        # BI: Brightness Index. Source: Mathieu (1998). See INDEX_LIBRARY.md.
 
         result = np.sqrt(
             np.maximum((B("red") ** 2 + B("green") ** 2) / 2, 0)
         )
 
     elif index_key == "ALBEDO":
+        # ALBEDO: Shortwave Broadband Albedo. Source: Liang (2001). See INDEX_LIBRARY.md.
 
         result = (
             0.356 * B("blue") + 0.130 * B("red") + 0.373 * B("nir")

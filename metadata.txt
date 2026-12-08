@@ -3,7 +3,7 @@ name=Index Calculator Pro
 qgisMinimumVersion=3.16
 qgisMaximumVersion=4.99
 description=Index Calculator Pro helps you turn a satellite scene into usable crop information inside QGIS. Search and download a Sentinel-2 or Landsat 4-9 scene for your area, check the bands, then compute 80 vegetation, water, soil and built-up indices. The same package brings 56 Processing Toolbox algorithms for field statistics, crop monitoring, stress ranking, cloud masking and parcel analysis. Developed by Allaye GUINDO.
-version=5.5.9
+version=5.6.0
 author=Allaye GUINDO
 email=guindo.allaye.contact@gmail.com
 
@@ -20,11 +20,11 @@ about=Index Calculator Pro - Agricultural Geospatial Intelligence System.
       4. Click Generate indices. Layers are styled and grouped by category.
 
       SPECTRAL LIBRARY (80 indices):
-      Vegetation (27): NDVI, EVI, EVI2, SAVI, GNDVI, NDRE, MSAVI, MSAVI2, OSAVI, RDVI, VARI, TGI, GLI, MTVI2, RVI, DVI, IPVI, NGRDI, GRVI, TVI, ATSAVI, TNDVI, GEMI, PVI, MSR, ARVI, MCARI2.
+      Vegetation (28): NDVI, EVI, EVI2, SAVI, GNDVI, NDRE, MSAVI, MSAVI2, OSAVI, RDVI, VARI, TGI, GLI, MTVI2, NIRv, RVI, DVI, IPVI, NGRDI, GRVI, TVI, ATSAVI, TNDVI, GEMI, PVI, MSR, ARVI, MCARI2.
       Chlorophyll (6): ClRE, MTCI, RENDVI, NDRE2, CVI, LCI.
-      Water (12): NDWI, NDMI, LSWI, MSI, MNDWI, WRI, AWEI, SWI, NMDI, GVMI, NWI, MBWI.
-      Soil (11): BSI, RI, NDTI, CI, GSAVI, TSAVI, EEVI, SOCI, SI, BI, ALBEDO.
-      Stress (8): NDSI, PRI, CRI, ARI, SIPI, PSRI, DSWI, RVSI.
+      Water (12): NDWI, NDMI, LSWI, MSI, MNDWI, WRI, AWEI, S2WI, NMDI, GVMI, NWI, MBWI.
+      Soil (10): BSI, RI, NDTI, CI, GSAVI, TSAVI, DBSI, SI, BI, ALBEDO.
+      Stress (8): TCARI/OSAVI, NDYI, CRI, ARI, SIPI, PSRI, DSWI, RVSI.
       Crop (8): LAI, CCCI, GCVI, WDRVI, MCARI, TCARI, IRECI, S2REP.
       Burn (4): NBR, NBR2, BAI, MIRBI.
       Built-up (4): NDBI, UI, IBI, EBBI.
@@ -37,7 +37,7 @@ about=Index Calculator Pro - Agricultural Geospatial Intelligence System.
       - Resampling to 10 m, 30 m or a custom resolution
       - Cloud masking with SCL (Sentinel-2) or QA_PIXEL (Landsat)
       - Colour ramps from the actual raster values, layers grouped by category
-      - Formula viewer with formula, bands and interpretation
+      - Formula viewer and index library (INDEX_LIBRARY.md): formula, value range, uses, limits and original publication of every index
       - Boundary clipping for SHP, GeoJSON and GPKG
       - Quicklook preview of the selected product before download
       - Optional automatic correction: digital numbers to reflectance, haze removal and low-contrast rescaling
@@ -70,6 +70,16 @@ server=False
 hasProcessingProvider=yes
 
 changelog=
+    5.6.0 - Index library: every index now documents its uses, limits and original publication, in the Formula viewer
+            and in INDEX_LIBRARY.md (also on GitHub). Each calculation in the code points to its entry.
+          - Formulas checked against the original publications. Corrected to the published definition:
+            MSR, MTCI (B6/B5/B4), S2REP (uses B7), PSRI (divides by B6), LCI (uses B5), CRI (1/Blue - 1/B5, was identical to ARI),
+            MBWI (all five bands), IBI (SAVI and MNDWI), Clay ratio (SWIR1 / SWIR2, was inverted), GRVI (NIR / Green).
+            IBI and SIPI are no longer clipped. Results of these indices differ from earlier versions.
+          - Replaced indices that duplicated another formula or had no published source: SWI (same as NBR) by S2WI,
+            EEVI (same as EVI2) by NIRv, NDSI (snow index formula, same as MNDWI) by TCARI/OSAVI, SOCI by DBSI.
+            PRI was renamed NDYI, the published name of its formula (true PRI needs 531 and 570 nm bands).
+          - Processing toolbox: GEMI bracket error fixed, GRVI uses NIR / Green.
     5.5.9 - When a band folder is recognised as a different sensor from the one selected (for example Landsat while
             Sentinel-2 was ticked), the target resolution now follows the detected sensor (30 m for Landsat, 10 m for
             Sentinel-2) instead of keeping the previous value. A custom resolution is left unchanged.
