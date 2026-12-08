@@ -1,8 +1,7 @@
 """
 Formula Viewer - formula, value range, uses, limits and source of each index.
-The same content is in INDEX_LIBRARY.md.
+The same content is published as INDEX_LIBRARY.md on GitHub.
 """
-import os
 from html import escape
 
 from qgis.PyQt.QtWidgets import (
@@ -14,7 +13,8 @@ from qgis.PyQt.QtGui import QFont, QDesktopServices
 
 from .indices_config import INDICES, CATEGORIES
 
-LIBRARY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "INDEX_LIBRARY.md")
+# Full library, kept online so the plugin package stays small.
+LIBRARY_URL = "https://github.com/guindoallayecontact7/index-calculator-qgis/blob/main/INDEX_LIBRARY.md"
 
 
 class FormulaViewerDialog(QDialog):
@@ -49,9 +49,8 @@ class FormulaViewerDialog(QDialog):
 
         buttons = QHBoxLayout()
         lib_btn = QPushButton("Open full index library")
-        lib_btn.setToolTip("INDEX_LIBRARY.md: every index with its formula, uses, limits and source")
+        lib_btn.setToolTip("Opens the index library on GitHub in your browser (needs an Internet connection).")
         lib_btn.clicked.connect(self._open_library)
-        lib_btn.setEnabled(os.path.exists(LIBRARY_FILE))
         close_btn = QPushButton("Close")
         close_btn.clicked.connect(self.close)
         buttons.addWidget(lib_btn)
@@ -164,7 +163,7 @@ class FormulaViewerDialog(QDialog):
         return frame
 
     def _open_library(self):
-        QDesktopServices.openUrl(QUrl.fromLocalFile(LIBRARY_FILE))
+        QDesktopServices.openUrl(QUrl(LIBRARY_URL))
 
     def _filter_indices(self, text):
         self._populate_all(filter_text=text)

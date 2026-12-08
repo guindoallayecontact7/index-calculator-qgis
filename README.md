@@ -1,6 +1,6 @@
-# Index Calculator Pro 5.6.0
+# Index Calculator Pro 5.6.1
 
-![Index Calculator Pro](logo.png)
+![Index Calculator Pro](https://raw.githubusercontent.com/guindoallayecontact7/index-calculator-qgis/main/logo.png)
 
 Extension QGIS de télédétection agricole, écrite et maintenue par Allaye GUINDO.
 
@@ -72,7 +72,7 @@ et Log (journal des opérations).
 (6), eau et humidité (12), sol (10), stress (8), culture (8), incendie (4) et
 bâti (4).
 
-Chaque indice a sa fiche dans [INDEX_LIBRARY.md](INDEX_LIBRARY.md) (en anglais) : formule pour
+Chaque indice a sa fiche dans [INDEX_LIBRARY.md](https://github.com/guindoallayecontact7/index-calculator-qgis/blob/main/INDEX_LIBRARY.md) (en anglais) : formule pour
 Sentinel-2 et Landsat, plage de valeurs, usages, limites et publication d'origine.
 Le lecteur de formules de l'extension affiche les mêmes fiches. Le document est produit
 à partir de `indices_config.py` par `scripts/build_index_library.py`.
@@ -86,9 +86,9 @@ QGIS > Extensions > Gérer et installer les extensions > Installer depuis un ZIP
 QGIS 3.16+ (testé sur 3.44 LTR), GDAL et numpy fournis par QGIS. Une connexion
 Internet est nécessaire uniquement pour le téléchargement en ligne des scènes.
 
-## Statut de validation (5.6.0)
+## Statut de validation (5.6.1)
 
-Vérifié sur la version 5.6.0, dans QGIS 3.44.15 :
+Vérifié sur la version 5.6.1, dans QGIS 3.44.15 :
 
 - Dossier Landsat 8 chargé alors que Sentinel-2 était coché : capteur basculé
   sur Landsat et résolution cible passée à 30 m ; une résolution personnalisée

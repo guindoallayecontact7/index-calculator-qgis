@@ -1056,7 +1056,7 @@ class MainDialog(QDialog):
             "cloud masking, automatic correction and the output folder.<br><br>"
             "<b>3  Indices</b>: pick indices one by one, by category or with a preset. "
             "Formula viewer shows each formula, its uses, limits and source; "
-            "the same sheets are in INDEX_LIBRARY.md, in the plugin folder and on GitHub.<br><br>"
+            "the full index library is on the plugin's GitHub page.<br><br>"
             "Then click <b>Generate indices</b>. Layers are styled and grouped by "
             "category in the Layers panel.<br><br>"
             "All processing runs on this computer. The network is only used when you "

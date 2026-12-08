@@ -10,7 +10,7 @@ Each index has:
   - sentinel_only (bool)
   - use, limits: when the index fits and what it cannot tell
   - reference, reference_url: original publication
-The same content is published as INDEX_LIBRARY.md.
+The same content is published as INDEX_LIBRARY.md on GitHub.
 """
 
 BAND_KEYS = {
