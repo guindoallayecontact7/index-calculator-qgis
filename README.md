@@ -1,4 +1,4 @@
-# Index Calculator Pro 5.6.2
+# Index Calculator Pro 5.7.0
 
 ![Index Calculator Pro](https://raw.githubusercontent.com/guindoallayecontact7/index-calculator-qgis/main/logo.png)
 
@@ -86,9 +86,9 @@ QGIS > Extensions > Gérer et installer les extensions > Installer depuis un ZIP
 QGIS 3.16+ (testé sur 3.44 LTR), GDAL et numpy fournis par QGIS. Une connexion
 Internet est nécessaire uniquement pour le téléchargement en ligne des scènes.
 
-## Statut de validation (5.6.2)
+## Statut de validation (5.7.0)
 
-Vérifié sur la version 5.6.2, dans QGIS 3.44.15 :
+Vérifié sur la version 5.7.0, dans QGIS 3.44.15 :
 
 - Dossier Landsat 8 chargé alors que Sentinel-2 était coché : capteur basculé
   sur Landsat et résolution cible passée à 30 m ; une résolution personnalisée

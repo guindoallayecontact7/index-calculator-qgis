@@ -447,7 +447,33 @@ class MainDialog(QDialog):
         v.setSpacing(6)
         self.cb_cloud = QCheckBox("Mask cloudy pixels before calculating (recommended)")
         self.cb_cloud.setChecked(True)
-        self.cb_cloud.setToolTip("Uses the SCL band (Sentinel-2) or QA_PIXEL (Landsat) when present.")
+        self.cb_cloud.setToolTip(
+            "Sentinel-2: SCL classes cloud shadow, cloud (medium and high probability), thin cirrus, "
+            "no data, defective, dark area and unclassified. Landsat: QA_PIXEL fill, dilated cloud, "
+            "cloud, cloud shadow and cirrus bits.")
+        buf_row = QHBoxLayout()
+        buf_row.setContentsMargins(22, 0, 0, 0)
+        buf_row.setSpacing(8)
+        buf_row.addWidget(QLabel("Buffer around clouds and shadows"))
+        self.cloud_buffer = QSpinBox()
+        self.cloud_buffer.setRange(0, 300)
+        self.cloud_buffer.setSingleStep(10)
+        self.cloud_buffer.setValue(20)
+        self.cloud_buffer.setSuffix(" m")
+        self.cloud_buffer.setFixedWidth(90)
+        self.cloud_buffer.setToolTip(
+            "Also removes pixels within this distance of a masked cloud or shadow, where thin cirrus "
+            "and shadow edges are often left unclassified. 0 turns the buffer off.")
+        buf_row.addWidget(self.cloud_buffer)
+        buf_row.addStretch()
+        self.cb_snow = QCheckBox("Also mask snow and ice")
+        self.cb_snow.setChecked(True)
+        snow_row = QHBoxLayout()
+        snow_row.setContentsMargins(22, 0, 0, 0)
+        snow_row.addWidget(self.cb_snow)
+        snow_row.addStretch()
+        self.cb_cloud.toggled.connect(self.cloud_buffer.setEnabled)
+        self.cb_cloud.toggled.connect(self.cb_snow.setEnabled)
         self.cb_correct = QCheckBox("Automatic radiometric and atmospheric correction")
         self.cb_correct.setChecked(True)
         self.cb_correct.setToolTip(
@@ -455,6 +481,8 @@ class MainDialog(QDialog):
             "bands and rescales scenes with very low contrast. Only applied "
             "when the data needs it.")
         v.addWidget(self.cb_cloud)
+        v.addLayout(buf_row)
+        v.addLayout(snow_row)
         v.addWidget(self.cb_correct)
         v.addWidget(_hint("Each correction is only applied when the data needs it, "
                           "and it is listed in the result summary."))
@@ -954,6 +982,8 @@ class MainDialog(QDialog):
             "selected_indices": sel,
             "output_dir": run_dir,
             "enable_cloud_mask": self.cb_cloud.isChecked(),
+            "cloud_buffer_m": self.cloud_buffer.value(),
+            "mask_snow": self.cb_snow.isChecked(),
             "auto_correct": self.cb_correct.isChecked(),
             "resample": True,
             "target_res": rp["target_res"],
@@ -1012,7 +1042,9 @@ class MainDialog(QDialog):
         lines = ["<b>%d indices added to the map</b>, grouped by category." % len(created)]
         if cloud > 0:
             note = " Cloudy areas may affect the values." if cloud > 30 else ""
-            lines.append("Cloud cover: <b>%s%%</b>.%s" % (cloud, note))
+            buf = summary.get("cloud_buffer_m", 0)
+            buf_txt = " (including a %d m buffer)" % buf if buf else ""
+            lines.append("Masked pixels: <b>%s%%</b>%s.%s" % (cloud, buf_txt, note))
         corrections = summary.get("corrections", [])
         if corrections:
             lines.append("Image correction: " + "; ".join(corrections))

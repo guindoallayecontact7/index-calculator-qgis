@@ -2,6 +2,7 @@
 Background worker - processes indices with resampling to same resolution.
 """
 import logging
+import math
 import os, numpy as np, tempfile
 from qgis.PyQt.QtCore import QThread, pyqtSignal
 
@@ -51,6 +52,8 @@ class ProcessingWorker(QThread):
         target_res = p.get("target_res", None) # None = auto (highest res)
         resample_alg = p.get("resample_alg", "bilinear")
         auto_correct = p.get("auto_correct", False)
+        mask_snow = p.get("mask_snow", True)
+        cloud_buffer_m = float(p.get("cloud_buffer_m", 0) or 0)
 
         if not GDAL_OK:
             self.error.emit("GDAL not found. Please ensure QGIS Python has GDAL installed.")
@@ -87,8 +90,11 @@ class ProcessingWorker(QThread):
         valid_mask = None
         if cloud_on:
             self.progress.emit(18, " Checking for clouds...")
+            pixel_size = target_res or (30 if satellite == "landsat" else 10)
+            buffer_px = int(math.ceil(cloud_buffer_m / float(pixel_size))) if cloud_buffer_m > 0 else 0
             valid_mask, cloud_pct = run_cloud_masking(
-                mapping, mode, satellite, primary
+                mapping, mode, satellite, primary,
+                mask_snow=mask_snow, buffer_pixels=buffer_px
             )
 
         if self._cancelled: return
@@ -155,7 +161,8 @@ class ProcessingWorker(QThread):
 
         # -- Step 6: Compute each index ------------------------------------
         summary = {"indices_created": [], "indices_failed": [],
-                   "cloud_pct": cloud_pct, "corrections": correction_notes}
+                   "cloud_pct": cloud_pct, "corrections": correction_notes,
+                   "cloud_buffer_m": cloud_buffer_m if cloud_on and valid_mask is not None else 0}
         n = len(sel_indices)
 
         for i, idx_key in enumerate(sel_indices):

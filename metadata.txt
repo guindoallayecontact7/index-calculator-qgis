@@ -3,7 +3,7 @@ name=Index Calculator Pro
 qgisMinimumVersion=3.16
 qgisMaximumVersion=4.99
 description=Index Calculator Pro helps you turn a satellite scene into usable crop information inside QGIS. Search and download a Sentinel-2 or Landsat 4-9 scene for your area, check the bands, then compute 80 vegetation, water, soil and built-up indices. The same package brings 56 Processing Toolbox algorithms for field statistics, crop monitoring, stress ranking, cloud masking and parcel analysis. Developed by Allaye GUINDO.
-version=5.6.2
+version=5.7.0
 author=Allaye GUINDO
 email=guindo.allaye.contact@gmail.com
 
@@ -35,7 +35,7 @@ about=Index Calculator Pro - Agricultural Geospatial Intelligence System.
       - Quick index filter and category presets
       - Automatic band mapping for Sentinel-2 and Landsat 4-9 (TM, ETM+, OLI/TIRS)
       - Resampling to 10 m, 30 m or a custom resolution
-      - Cloud masking with SCL (Sentinel-2) or QA_PIXEL (Landsat)
+      - Cloud masking with SCL (Sentinel-2) or QA_PIXEL (Landsat), with an adjustable buffer around clouds and shadows
       - Colour ramps from the actual raster values, layers grouped by category
       - Formula viewer: formula, value range, uses, limits and original publication of every index (full library on GitHub)
       - Boundary clipping for SHP, GeoJSON and GPKG
@@ -70,6 +70,12 @@ server=False
 hasProcessingProvider=yes
 
 changelog=
+    5.7.0 - Cloud mask: adjustable buffer around masked clouds and shadows (20 m by default, 0 turns it off),
+            for thin cirrus and shadow edges left unclassified next to a cloud.
+          - Landsat QA_PIXEL bits now follow the Collection 2 guide: fill, dilated cloud, cloud, cloud shadow, cirrus
+            and snow (bit 2 was handled as dilated cloud instead of cirrus; dilated cloud was not used).
+          - The snow and ice option now works (snow was always masked). Snow stays masked by default.
+          - The result summary reports the share of masked pixels and the buffer used.
     5.6.2 - Metadata fix so plugins.qgis.org can read the changelog. No change to the plugin itself.
     5.6.1 - Lighter package (596 KB down to 146 KB): the README logo and the index library are no longer shipped in the plugin;
             the Formula viewer button opens the library on GitHub. Icon reduced to 128 px. No change to calculations.
